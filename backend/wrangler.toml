@@ -1,0 +1,10 @@
+name = "sova-backend"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "sova-7f863"
+# Comma-separated list of the two Firebase login emails allowed to use the AI endpoints.
+ALLOWED_EMAILS = "PERSON1@example.com,PERSON2@example.com"
+
+# The Claude API key is a secret, set it with:  npx wrangler secret put ANTHROPIC_API_KEY

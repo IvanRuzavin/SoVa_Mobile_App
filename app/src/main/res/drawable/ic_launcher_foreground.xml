@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SoVa owl, winking with its right eye. 108dp adaptive-icon canvas, artwork inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- ear tufts -->
+    <path android:fillColor="#6D4C41" android:pathData="M33,42 L35,24 L47,35 Z" />
+    <path android:fillColor="#6D4C41" android:pathData="M75,42 L73,24 L61,35 Z" />
+    <!-- wings -->
+    <path android:fillColor="#5D4037" android:pathData="M25,64 a7,15 0 1,0 14,0 a7,15 0 1,0 -14,0 Z" />
+    <path android:fillColor="#5D4037" android:pathData="M69,64 a7,15 0 1,0 14,0 a7,15 0 1,0 -14,0 Z" />
+    <!-- body -->
+    <path android:fillColor="#8D6E63" android:pathData="M30,58 a24,27 0 1,0 48,0 a24,27 0 1,0 -48,0 Z" />
+    <!-- belly -->
+    <path android:fillColor="#D7CCC8" android:pathData="M41,71 a13,12 0 1,0 26,0 a13,12 0 1,0 -26,0 Z" />
+    <path
+        android:pathData="M47,68 l2.5,2.5 l2.5,-2.5 M56,68 l2.5,2.5 l2.5,-2.5 M51.5,74 l2.5,2.5 l2.5,-2.5"
+        android:strokeWidth="1.5"
+        android:strokeColor="#A1887F"
+        android:strokeLineCap="round" />
+    <!-- feet -->
+    <path android:fillColor="#FFA000" android:pathData="M42,85 a4,2 0 1,0 8,0 a4,2 0 1,0 -8,0 Z" />
+    <path android:fillColor="#FFA000" android:pathData="M58,85 a4,2 0 1,0 8,0 a4,2 0 1,0 -8,0 Z" />
+    <!-- eye discs -->
+    <path android:fillColor="#FFE0B2" android:pathData="M33,50 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z" />
+    <path android:fillColor="#FFE0B2" android:pathData="M53,50 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z" />
+    <!-- left eye, open -->
+    <path android:fillColor="#FFFFFF" android:pathData="M37,50 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+    <path android:fillColor="#3E2723" android:pathData="M40,51 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M44,49 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 Z" />
+    <!-- right eye, winking -->
+    <path
+        android:pathData="M57,51 Q64,57 71,51"
+        android:strokeWidth="2.6"
+        android:strokeColor="#3E2723"
+        android:strokeLineCap="round" />
+    <!-- blush -->
+    <path android:fillAlpha="0.7" android:fillColor="#F48FB1" android:pathData="M67,61 a3,2 0 1,0 6,0 a3,2 0 1,0 -6,0 Z" />
+    <!-- beak -->
+    <path android:fillColor="#FFA000" android:pathData="M50,57 L58,57 L54,64 Z" />
+</vector>

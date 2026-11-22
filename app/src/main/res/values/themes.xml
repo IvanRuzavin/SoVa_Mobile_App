@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SoVa_App" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Splash: the owl winks on a night-sky background, then the normal theme takes over. -->
+    <style name="Theme.SoVa_App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#1A237E</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_owl_wink</item>
+        <item name="windowSplashScreenAnimationDuration">700</item>
+        <item name="postSplashScreenTheme">@style/Theme.SoVa_App</item>
+    </style>
+</resources>

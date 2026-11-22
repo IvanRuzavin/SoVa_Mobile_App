@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Paste this into Firebase console → Firestore Database → Rules, and replace the two emails.
+// Only the two of us can read/write anything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isUs() {
+      return request.auth != null
+        && request.auth.token.email in ['PERSON1@example.com', 'PERSON2@example.com'];
+    }
+
+    match /chats/{chatId}/messages/{messageId} {
+      allow read: if isUs();
+      // Can only post as yourself, text 1..4000 chars, server timestamp.
+      allow create: if isUs()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 4000
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Shared data for upcoming features. (Not a catch-all on purpose: rules are OR'ed,
+    // so a /{document=**} match would re-allow editing chat messages.)
+    match /shopping/{document=**} { allow read, write: if isUs(); }
+    match /activity/{document=**} { allow read, write: if isUs(); }
+    match /meals/{document=**}    { allow read, write: if isUs(); }
+
+    // Profiles (name + small photo): both can read, each can only edit their own.
+    match /profiles/{uid} {
+      allow read: if isUs();
+      allow write: if isUs() && request.auth.uid == uid;
+    }
+  }
+}

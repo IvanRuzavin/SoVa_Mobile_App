@@ -1,0 +1,21 @@
+# Android / Gradle
+*.iml
+.gradle/
+.kotlin/
+build/
+/captures
+.externalNativeBuild
+.cxx
+.DS_Store
+
+# IDE
+.idea/
+
+# Machine-specific and private — never commit
+local.properties
+app/google-services.json
+
+# Backend (Cloudflare Worker)
+backend/node_modules/
+backend/.wrangler/
+backend/.dev.vars
