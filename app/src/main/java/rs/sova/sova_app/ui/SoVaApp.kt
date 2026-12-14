@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +44,7 @@ import rs.sova.sova_app.auth.LoginScreen
 import rs.sova.sova_app.auth.shortName
 import rs.sova.sova_app.calories.CaloriesScreen
 import rs.sova.sova_app.chat.ChatScreen
+import rs.sova.sova_app.digiframe.DigiFrameScreen
 import rs.sova.sova_app.profile.Avatar
 import rs.sova.sova_app.profile.LocalProfiles
 import rs.sova.sova_app.profile.ProfileDialog
@@ -55,6 +57,7 @@ private enum class Tab(val label: String, val icon: ImageVector) {
     Shopping("Покупки", Icons.Filled.ShoppingCart),
     Activity("Спорт", Icons.AutoMirrored.Filled.DirectionsRun),
     Calories("Питание", Icons.Filled.Restaurant),
+    Frame("Рамка", Icons.Filled.Schedule),
 }
 
 @Composable
@@ -120,6 +123,7 @@ private fun MainTabs(user: FirebaseUser, onSignOut: () -> Unit) {
                 Tab.Shopping -> ShoppingScreen(contentModifier)
                 Tab.Activity -> ActivityScreen(contentModifier)
                 Tab.Calories -> CaloriesScreen(contentModifier)
+                Tab.Frame -> DigiFrameScreen(contentModifier)
             }
         }
         if (showProfile) {

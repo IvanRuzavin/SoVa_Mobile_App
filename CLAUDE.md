@@ -1,6 +1,6 @@
 # SoVa App
 
-A private Android app for two people (a couple). It has four tabs: **Чат**, **Покупки**, **Спорт** and **Питание**.
+A private Android app for two people (a couple). It has five tabs: **Чат**, **Покупки**, **Спорт**, **Питание** and **Рамка** (remote control for the SoVa DigiFrame LED clock).
 **The whole UI is in Russian.** Strings are hardcoded Russian literals in the Compose code; there are no `strings.xml` translations. Keep new UI text in Russian.
 The user talks to Claude in English.
 
@@ -90,6 +90,7 @@ The user talks to Claude in English.
   - `RecipeShopping`: merges ingredients into `ShoppingNeed`s. Names are mapped to the shopping-list names ("Яйцо" → "Яйца"), and cooked grains are converted to a dry amount. `ShoppingRepository.markNeeded` ticks existing products or adds new ones.
   - `RecipeUi.kt`: `MenuCard`, `RecipeDialog`
 - `backend/Backend.kt`: HTTP client for the Worker
+- `digiframe/`: `DigiFrameModels` (`FrameMode`, `FrameControl`, `FrameStatus`, `nextControl`, `unsupportedChars`; unit-tested), `DigiFrameRepository`, `DigiFrameViewModel`, `DigiFrameScreen` (Рамка tab: online status, mode chips, бегущая строка, brightness auto/slider)
 - `firestore.rules` (project root): paste into the Firebase console with the two real emails
 
 ## Firestore data model
@@ -105,6 +106,10 @@ The user talks to Claude in English.
 - `meals/{uid}/days/{yyyy-MM-dd}`: `NutritionDay { eaten, protein, carbs, fat, burned, target, proteinGoal, entries, foods[], vegFruitGrams, breakfast }`.
   It's kept in sync by `CaloriesViewModel` for the viewed date, and backfilled once from all entries.
 - `meals/_shared/foods/{id}`: custom foods `{ name, kcal, protein, carbs, fat, pieceGrams, pieceName }`
+- `digiframe/control`: `{ seq, mode, message, brightness (-1 = auto), by, updatedAt }`. Written by the app (`seq` incremented on every send); the frame polls it and applies a command when `seq` changes.
+- `digiframe/status`: `{ ackSeq (last applied seq), mode, message, brightness, safePacing, uptimeS, fw, lastSeen (server time) }`. Written only by the frame's own Firebase account (`DIGIFRAME@example.com` in the rules); the app treats it as online when `lastSeen` is within 3 minutes.
+  Brightness: the frame goes to level 1 at 21:00 and 4 at 07:00 and clears a manual percentage at each switch. So the app takes the brightness from `status` (100 % = auto) unless a command is pending (`effectiveBrightness`).
+  The frame talks to Firestore over its ESP Wi-Fi module (REST). BLE was rejected because both mikroBUS sockets on the frame are taken. Telegram can also change the frame, so the app builds the next command from `status`, not only from `control`.
 
 ## Gamification rules
 - **Спорт:**
@@ -119,5 +124,6 @@ The user talks to Claude in English.
 
 ## Status
 - [x] Chat, shopping (with price history), activity, calories, history views, profiles, Russian UI, owl icon and splash
+- [x] Рамка tab for the SoVa DigiFrame (firmware repo: SoVa_DigiFrame)
 - [ ] Push notifications and chat photos (need Blaze)
 - [ ] Optional: deploy the backend for the ✨ suggestions (`backend/README.md`)

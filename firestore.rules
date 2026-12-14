@@ -1,12 +1,19 @@
 rules_version = '2';
 
-// Paste this into Firebase console → Firestore Database → Rules, and replace the two emails.
-// Only the two of us can read/write anything.
+// Paste this into Firebase console → Firestore Database → Rules, and replace the emails.
+// Only the two of us can read/write anything; the DigiFrame clock has its own account
+// that can only read its commands and report its status.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isUs() {
       return request.auth != null
         && request.auth.token.email in ['PERSON1@example.com', 'PERSON2@example.com'];
+    }
+
+    // The SoVa DigiFrame LED clock (firmware: SoVa_DigiFrame/firmware/include/secrets.h).
+    function isFrame() {
+      return request.auth != null
+        && request.auth.token.email == 'DIGIFRAME@example.com';
     }
 
     match /chats/{chatId}/messages/{messageId} {
@@ -26,6 +33,20 @@ service cloud.firestore {
     match /shopping/{document=**} { allow read, write: if isUs(); }
     match /activity/{document=**} { allow read, write: if isUs(); }
     match /meals/{document=**}    { allow read, write: if isUs(); }
+
+    // DigiFrame: the app writes control, the clock reads it and writes status.
+    match /digiframe/control {
+      allow read: if isUs() || isFrame();
+      allow write: if isUs()
+        && request.resource.data.mode is int
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 64
+        && request.resource.data.brightness is int;
+    }
+    match /digiframe/status {
+      allow read: if isUs();
+      allow write: if isFrame();
+    }
 
     // Profiles (name + small photo): both can read, each can only edit their own.
     match /profiles/{uid} {

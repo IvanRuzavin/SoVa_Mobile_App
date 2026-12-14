@@ -2,7 +2,7 @@
 
 # 🦉 SoVa
 
-**A private Android app for two: chat, shopping, sport and nutrition in one place.**
+**A private Android app for two: chat, shopping, sport, nutrition and our LED clock in one place.**
 
 Kotlin · Jetpack Compose · Material 3 · Firebase · Health Connect
 
@@ -50,6 +50,12 @@ Kotlin · Jetpack Compose · Material 3 · Firebase · Health Connect
 - **План на 2 недели**: plan 1–2 weeks of meals, untick or swap recipes, and send all ingredients (merged, with amounts to buy) to the shopping list at once
 - **Gamification**: nutrition level, logging and goal streaks, ~40 achievements, a couple weekly goal, and the partner's diary
 
+### 🕰️ Рамка (SoVa DigiFrame)
+- Remote control for the [SoVa DigiFrame](https://github.com/IvanRuzavin/SoVa_DigiFrame) 64×64 LED clock
+- Online / offline status and what the frame is showing right now
+- Switch modes (clock, weather, message…), send a **бегущая строка** (up to 64 characters), set brightness or leave it on auto
+- Works from anywhere: the app writes a command to Firestore and the frame picks it up over Wi-Fi within a few seconds
+
 ### 📊 History (Activity & Nutrition)
 - Week / Month / Year bar charts with a goal line and period summaries
 - Drill down: **Year → month → day → day details**, for either person
@@ -89,6 +95,7 @@ Kotlin · Jetpack Compose · Material 3 · Firebase · Health Connect
 3. **Authentication** → Get started → enable **Email/Password**, then add **two users** (the app has no sign-up).
 4. **Firestore Database** → create a database (region `eur3`).
 5. **Firestore → Rules**: paste [`firestore.rules`](firestore.rules), replace `PERSON1@example.com` / `PERSON2@example.com` with your two login emails (lowercase), and **Publish**.
+6. *(Optional, for Рамка)* add a third Email/Password user for the frame and put its email instead of `DIGIFRAME@example.com` in the rules. See the SoVa DigiFrame README for the frame side.
 
 ### 3. Build & run
 Open the folder in Android Studio, let Gradle sync, choose your phone and press **▶ Run**.
@@ -96,7 +103,7 @@ Open the folder in Android Studio, let Gradle sync, choose your phone and press 
 Or from the command line (Windows):
 ```powershell
 .\gradlew.bat :app:installDebug           # build and install on the connected phone
-.\gradlew.bat :app:testDebugUnitTest      # unit tests (gamification, recipes)
+.\gradlew.bat :app:testDebugUnitTest      # unit tests (gamification, recipes, DigiFrame)
 ```
 > If Gradle says `JAVA_HOME is not set`, point it to Android Studio's JDK, e.g.
 > `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"`
@@ -132,6 +139,7 @@ app/src/main/java/rs/sova/sova_app/
 ├── shopping/                # catalog, to-buy list, trips & price history
 ├── activity/                # Health Connect, gamification rules, dashboard
 ├── calories/                # food database, diary, recipes & meal planner, nutrition game
+├── digiframe/               # Рамка tab: DigiFrame remote control over Firestore
 └── backend/                 # HTTP client for the optional Worker
 backend/                     # Cloudflare Worker (TypeScript), optional
 firestore.rules              # security rules for Firestore
