@@ -11,8 +11,9 @@ class DigiFrameModelsTest {
     @Test
     fun fontAcceptsWhatTheFrameCanDraw() {
         assertTrue(unsupportedChars("Hello Sova! 12:30 -5%").isEmpty())
+        assertTrue(unsupportedChars("Don't forget, (milk)").isEmpty())
         assertEquals(setOf('П', 'Р', 'И', 'В', 'Е', 'Т'), unsupportedChars("Привет"))
-        assertEquals(setOf(','), unsupportedChars("hi, you"))
+        assertEquals(setOf(';'), unsupportedChars("hi; you"))
     }
 
     @Test
@@ -62,6 +63,36 @@ class DigiFrameModelsTest {
         assertEquals(BRIGHTNESS_AUTO, next.brightness)
         // A Telegram /brightness 30 is kept too.
         assertEquals(30, effectiveBrightness(control, status.copy(brightness = 30)))
+    }
+
+    @Test
+    fun pictureIdsMatchTheFirmware() {
+        // firmware/include/digiframe64.h: DF64_PICTURE = 5, df64_picture_t 0..4
+        assertEquals(5, FrameMode.Picture.id)
+        assertEquals(listOf(0, 1, 2, 3, 4), FramePicture.entries.map { it.id })
+        assertEquals(FramePicture.Rainbow, FramePicture.of(3))
+        assertEquals(null, FramePicture.of(9))
+    }
+
+    @Test
+    fun choosingAPictureSwitchesToPictureModeAndKeepsTheRest() {
+        val control = FrameControl(mode = FrameMode.Clock.id, message = "HI", brightness = 40, seq = 8)
+        val status = FrameStatus(mode = FrameMode.Clock.id, message = "HI", brightness = 40, ackSeq = 8)
+        val next = nextControl(control, status, mode = FrameMode.Picture.id, picture = FramePicture.Owls.id)
+        assertEquals(FrameMode.Picture.id, next.mode)
+        assertEquals(FramePicture.Owls.id, next.picture)
+        assertEquals("HI", next.message)
+        assertEquals(40, next.brightness)
+    }
+
+    @Test
+    fun aPictureChosenInTelegramIsKept() {
+        // The frame shows the rainbow (Telegram /picture rainbow); the app only changes the brightness.
+        val control = FrameControl(mode = FrameMode.Picture.id, picture = FramePicture.Heart.id, seq = 9)
+        val status = FrameStatus(mode = FrameMode.Picture.id, picture = FramePicture.Rainbow.id, ackSeq = 9)
+        val next = nextControl(control, status, brightness = 70)
+        assertEquals(FramePicture.Rainbow.id, next.picture)
+        assertEquals(FrameMode.Picture.id, next.mode)
     }
 
     @Test

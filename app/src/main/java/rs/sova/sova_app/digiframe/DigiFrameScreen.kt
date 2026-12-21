@@ -61,6 +61,11 @@ fun DigiFrameScreen(modifier: Modifier = Modifier, viewModel: DigiFrameViewModel
         state.error?.let { ErrorText("Нет доступа к рамке: $it") }
         sendError?.let { ErrorText(it) }
         ModeCard(current = state.status?.mode ?: state.control?.mode, onMode = viewModel::setMode)
+        PictureCard(
+            current = (state.status?.picture ?: state.control?.picture)
+                .takeIf { (state.status?.mode ?: state.control?.mode) == FrameMode.Picture.id },
+            onPicture = viewModel::showPicture,
+        )
         MessageCard(initial = state.control?.message.orEmpty(), onShow = viewModel::showMessage)
         BrightnessCard(state, onAuto = viewModel::setAutoBrightness, onPercent = viewModel::setBrightness)
         Text(
@@ -99,6 +104,11 @@ private fun StatusCard(state: DigiFrameUiState) {
             if (status.mode == FrameMode.Message.id && status.message.isNotBlank()) {
                 Text("«${status.message}»", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (status.mode == FrameMode.Picture.id) {
+                FramePicture.of(status.picture)?.let {
+                    Text("${it.emoji} ${it.label}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
         }
         when {
             state.pending -> Text("⏳ Команда отправлена, ждём рамку…", color = MaterialTheme.colorScheme.primary)
@@ -130,12 +140,33 @@ private fun ModeCard(current: Int?, onMode: (FrameMode) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PictureCard(current: Int?, onPicture: (FramePicture) -> Unit) {
+    SectionCard("Картинка") {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FramePicture.entries.forEach { picture ->
+                FilterChip(
+                    selected = current == picture.id,
+                    onClick = { onPicture(picture) },
+                    label = { Text("${picture.emoji} ${picture.label}") },
+                )
+            }
+        }
+        Text(
+            "Анимированная картинка на весь экран: сердце бьётся, совушки моргают, звёзды мерцают.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
 @Composable
 private fun MessageCard(initial: String, onShow: (String) -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(initial) { if (text.isEmpty()) text = initial }
     val bad = unsupportedChars(text)
-    SectionCard("Бегущая строка") {
+    SectionCard("Сообщение") {
         OutlinedTextField(
             value = text,
             onValueChange = { text = it.take(MESSAGE_MAX) },
@@ -143,7 +174,8 @@ private fun MessageCard(initial: String, onShow: (String) -> Unit) {
             label = { Text("Текст для рамки") },
             supportingText = {
                 Text(
-                    if (bad.isEmpty()) "${text.length}/$MESSAGE_MAX · латиница, цифры и ! ? : . - / % + * ="
+                    if (bad.isEmpty()) "${text.length}/$MESSAGE_MAX · текст на весь экран: чем короче, тем крупнее буквы. " +
+                        "Латиница, цифры и ! ? : . , ' ( ) - / % + * ="
                     else "Рамка не нарисует: ${bad.joinToString(" ")} (её шрифт — только латиница)",
                 )
             },

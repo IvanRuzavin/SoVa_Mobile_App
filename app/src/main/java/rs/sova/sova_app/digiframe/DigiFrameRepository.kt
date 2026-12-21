@@ -18,6 +18,7 @@ class DigiFrameRepository(private val db: FirebaseFirestore = FirebaseFirestore.
         FrameControl(
             mode = doc.getLong("mode")?.toInt() ?: FrameMode.Clock.id,
             message = doc.getString("message").orEmpty(),
+            picture = doc.getLong("picture")?.toInt() ?: FramePicture.Heart.id,
             brightness = doc.getLong("brightness")?.toInt() ?: BRIGHTNESS_AUTO,
             seq = doc.getLong("seq") ?: 0,
         )
@@ -27,6 +28,7 @@ class DigiFrameRepository(private val db: FirebaseFirestore = FirebaseFirestore.
         FrameStatus(
             mode = doc.getLong("mode")?.toInt() ?: FrameMode.Clock.id,
             message = doc.getString("message").orEmpty(),
+            picture = doc.getLong("picture")?.toInt() ?: FramePicture.Heart.id,
             brightness = doc.getLong("brightness")?.toInt() ?: 100,
             ackSeq = doc.getLong("ackSeq") ?: -1,
             lastSeen = doc.getTimestamp("lastSeen")?.toDate(),
@@ -41,6 +43,7 @@ class DigiFrameRepository(private val db: FirebaseFirestore = FirebaseFirestore.
             mapOf(
                 "mode" to next.mode,
                 "message" to next.message,
+                "picture" to next.picture,
                 "brightness" to next.brightness,
                 "seq" to FieldValue.increment(1),
                 "updatedAt" to FieldValue.serverTimestamp(),

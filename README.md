@@ -53,7 +53,8 @@ Kotlin · Jetpack Compose · Material 3 · Firebase · Health Connect
 ### 🕰️ Рамка (SoVa DigiFrame)
 - Remote control for the [SoVa DigiFrame](https://github.com/IvanRuzavin/SoVa_DigiFrame) 64×64 LED clock
 - Online / offline status and what the frame is showing right now
-- Switch modes (clock, weather, message…), send a **бегущая строка** (up to 64 characters), set brightness or leave it on auto
+- Switch modes (clock, weather, message…), send a **сообщение** that fills the whole screen (up to 64 characters, short text = big letters), set brightness or leave it on auto
+- **Картинка**: show an animated picture: a beating heart ❤️, two owls 🦉, flowers 🌷, a rainbow 🌈 or a starry night ✨
 - Works from anywhere: the app writes a command to Firestore and the frame picks it up over Wi-Fi within a few seconds
 
 ### 📊 History (Activity & Nutrition)

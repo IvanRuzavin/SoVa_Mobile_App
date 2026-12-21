@@ -60,14 +60,16 @@ class DigiFrameViewModel(
         send(mode = FrameMode.Message.id, message = trimmed)
     }
 
+    fun showPicture(picture: FramePicture) = send(mode = FrameMode.Picture.id, picture = picture.id)
+
     fun setBrightness(percent: Int) = send(brightness = percent.coerceIn(0, 100))
 
     fun setAutoBrightness() = send(brightness = BRIGHTNESS_AUTO)
 
-    private fun send(mode: Int? = null, message: String? = null, brightness: Int? = null) {
+    private fun send(mode: Int? = null, message: String? = null, brightness: Int? = null, picture: Int? = null) {
         val uid = authRepository.currentUser?.uid ?: return
         val state = uiState.value
-        val next = nextControl(state.control, state.status, mode, message, brightness)
+        val next = nextControl(state.control, state.status, mode, message, brightness, picture)
         viewModelScope.launch {
             try {
                 repository.send(next, uid)
