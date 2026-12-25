@@ -12,7 +12,10 @@ class DigiFrameModelsTest {
     fun fontAcceptsWhatTheFrameCanDraw() {
         assertTrue(unsupportedChars("Hello Sova! 12:30 -5%").isEmpty())
         assertTrue(unsupportedChars("Don't forget, (milk)").isEmpty())
-        assertEquals(setOf('П', 'Р', 'И', 'В', 'Е', 'Т'), unsupportedChars("Привет"))
+        assertTrue(unsupportedChars("Привет, Сова!").isEmpty())
+        assertTrue(unsupportedChars("абвгдеёжзийклмнопрстуфхцчшщъыьэюя").isEmpty())
+        assertTrue(unsupportedChars("«Люблю» — “да”…").isEmpty())
+        assertEquals(setOf('Ђ'), unsupportedChars("ђ"))
         assertEquals(setOf(';'), unsupportedChars("hi; you"))
     }
 

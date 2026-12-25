@@ -66,7 +66,9 @@ const val MESSAGE_MAX = 64
 const val ONLINE_WINDOW_MS = 3 * 60 * 1000L
 
 /** Characters the frame's 5×7 font can draw (it upper-cases letters itself). */
-private const val FONT_CHARS = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!?:.,'()-/%+*="
+private const val FONT_CHARS = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!?:.,'\"()-/%+*=" +
+    "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ" +
+    "«»“”„‘’–—…" // typed by phone keyboards; the frame draws them as " ' - ...
 
 /** Characters of [text] the frame cannot draw (it shows them as blanks or '?'). */
 fun unsupportedChars(text: String): Set<Char> =

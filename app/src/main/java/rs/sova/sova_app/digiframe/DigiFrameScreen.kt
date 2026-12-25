@@ -175,8 +175,8 @@ private fun MessageCard(initial: String, onShow: (String) -> Unit) {
             supportingText = {
                 Text(
                     if (bad.isEmpty()) "${text.length}/$MESSAGE_MAX · текст на весь экран: чем короче, тем крупнее буквы. " +
-                        "Латиница, цифры и ! ? : . , ' ( ) - / % + * ="
-                    else "Рамка не нарисует: ${bad.joinToString(" ")} (её шрифт — только латиница)",
+                        "Русские и латинские буквы, цифры и ! ? : . , ' \" ( ) - / % + * ="
+                    else "Рамка не нарисует: ${bad.joinToString(" ")} (таких символов нет в её шрифте)",
                 )
             },
             isError = bad.isNotEmpty(),
